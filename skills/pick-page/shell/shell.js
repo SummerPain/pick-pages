@@ -1662,8 +1662,10 @@ function runSelftest() {
     const S = SECS.find(S => S.base); if (!S) return;
     const B = secOf(S.base), k = S.keys.find(x => can('pick', S, x)), bk = B.keys.filter(x => can('pick', B, x)); if (!k || bk.length < 2) return;
     marks = blank(); view.cur[B.id] = bk[0]; act('pick', S.id, k, 0, true);
-    ok(marks.base[S.id] === bk[0], 'a pick did not remember the take it was made for'); roundTrip('made for');
-    act('pick', B.id, bk[1], 0, true); ok(!!checkAgain(S) && /check again\)/.test(lineOf()), 'a changed pick it was made for did not ask to check again'); roundTrip('check again');
+    // a tab picked in an earlier round is remembered as that pick (partKey), not as the take shown
+    const want = wasPicks(B)[0] || bk[0], other = bk.find(x => x !== want);
+    ok(marks.base[S.id] === want, 'a pick did not remember the take it was made for'); roundTrip('made for');
+    act('pick', B.id, other, 0, true); ok(!!checkAgain(S) && /check again\)/.test(lineOf()), 'a changed pick it was made for did not ask to check again'); roundTrip('check again');
   });
   tryit('zoom and the big view', () => {
     setZoom(3, .3, -.2); ok(zoom.z === 3 && Math.abs(zoom.x) <= .5 * (1 - 1 / 3) + 1e-9 && Math.abs(zoom.y) <= .5 * (1 - 1 / 3) + 1e-9, `zoom 3× went out of the picture: ${JSON.stringify(zoom)}`); drawFrame(1.1);
