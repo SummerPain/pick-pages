@@ -72,7 +72,7 @@ Then:
 - bump `round`; set `fresh` on new takes and `changed` on new versions; move this round's ratings and notes into `last` (the rows' `parts` into `last.layers`, `{ id: { rate, note } }`): a note acted on in this round asks for nothing in the next;
 - write `since` as lines ([words.md](words.md)): the headline counts what changed («4 improved, 3 new, 1 dropped»), the lines say what no take shows (answers applied, a page-wide change); each take's own change is its version note;
 - on a page from before 7.11.2026, rewrite every block's words to [words.md](words.md) and drop `oldWords` (a picked tab keeps its words);
-- keep each section to about 8 new or changed takes per round, and say so when a batch is bigger and spreads over rounds;
+- build a section's new or changed takes in portions of about 8: check and publish each portion to the same artifact, then go on to the next in the same turn, until everything the line asked for is on the page;
 - check and publish as SKILL.md step A4 says for a new page: self-test to `errors=0`, desktop and phone width, the
   phone frame check on the new and changed takes, everything silent, and the profile's own checks (key frames for
   takes that move, the sound gate for sound takes); then publish to the same artifact.
