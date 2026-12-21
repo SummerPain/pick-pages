@@ -4,13 +4,14 @@
 param(
   [Parameter(Mandatory = $true)] [string] $Title,
   [Parameter(Mandatory = $true)] [string] $Out,
-  [Parameter(Mandatory = $true)] [string] $Src
+  [Parameter(Mandatory = $true)] [string] $Src,
+  [string] $Search = 'A pick page: numbered takes to compare, mark and pick.'   # the artifact's search description
 )
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $full = { param($p) $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($p) }
 $read = { param($p) [IO.File]::ReadAllText((& $full $p)).TrimEnd() }
-$head = (& $read (Join-Path $here 'head.html')).Replace('{{TITLE}}', [System.Net.WebUtility]::HtmlEncode($Title))
+$head = (& $read (Join-Path $here 'head.html')).Replace('{{TITLE}}', [System.Net.WebUtility]::HtmlEncode($Title)).Replace('{{SEARCH}}', [System.Net.WebUtility]::HtmlEncode($Search))
 $parts = @($head, '<script>', '(() => {', "'use strict';")
 foreach ($s in ($Src -split '[,;]' | Where-Object { $_.Trim() })) { $parts += "// ---- $([IO.Path]::GetFileName($s.Trim()))"; $parts += (& $read $s.Trim()) }
 $parts += (& $read (Join-Path $here 'shell.js'))

@@ -7,6 +7,7 @@ Every pick page is the shared **shell** plus the page's own source. The shell (t
 - Page source lives next to the page, in `src/`: `study.js`, plus painter files copied from earlier pages (each names its source at the top).
 - Windows: `powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\shell\build.ps1" -Title "<title>" -Out <page>.html -Src "src\study.js,src\painters.js"`
 - Elsewhere: `sh "<skill>/shell/build.sh" "<title>" <page>.html src/study.js src/painters.js`
+- `-Search "<text>"` (or `SEARCH="<text>"` before `sh`) sets the artifact's search description: two to four plain sentences, under 600 characters, on what the page shows and how it looks. Left out, it is a general line about pick pages. Keep the text with the page's build command in `src/`.
 - `<skill>` is this skill's folder. The output is one self-contained HTML file; rebuild after every change to the source or the shell.
 - The source files and the shell share one script: write `<\/script>` inside strings, and keep names that might clash with another source file inside your own functions.
 - `shell/example/study.js` (built as `example.html`) uses every part of the format. Start a new page from a copy of it.
