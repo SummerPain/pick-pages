@@ -717,30 +717,30 @@ const STUDY = {
     { id: 'shape', n: 1, name: 'Shape', in: 'Spinner', part: 'what turns: the shape every frame shows', hook: 'one pick', start: '4B', layers: [{ id: 'mark', name: 'Mark' }, { id: 'track', name: 'Track' }], row: ['now', '1', '2', '3', '4', '5', '6', '7', '8'],
       brief: ['Only the shape differs', 'Every take turns once a second; Timing decides the motion.'], its: {
       now: { name: 'Still hourglass', paint: P.hourglass, layers: [], cap: 'The game today: a still hourglass; nothing moves while a level loads.' },
-      1: { name: 'Ring of dots', paint: P.dots, cap: 'Eight dots in a ring. Mark: the light runs round them. Track: each dot fades after it.', why: 'Calm and readable even small. Risk: the most common spinner there is.' },
-      2: { v: 3, name: 'Comet', paint: P.comet, prev: P.comet22, changed: true, cap: 'Mark: one bright head runs the circle. Track: its tail, the light it leaves behind.', why: 'One clear moving point, so it reads at any size. Risk: at ×¼ the tail looks like a smear.', hist: [['2', 'Comet'], ['2.1', 'the tail fades sooner'], ['2.2', 'retried: one head, not two'], ['2.3', 'a smaller, sharper head']], last: { rate: 7, layers: { mark: { rate: 8 } } } },
-      3: { name: 'Pulse', paint: P.pulse, layers: [], cap: 'The ring breathes: it swells and brightens, then settles.', why: 'Quiet, good for long waits. Risk: it says "busy" less clearly than something that turns.' },
-      4: { name: 'Petals', paint: P.petals, kids: ['4A', '4B'], cap: 'Six petals light in turn round the centre.', why: 'More shape than a ring of dots. Risk: busy next to small text.' },
-      '4A': { name: 'Petals, slow', paint: P.petalsSlow, cap: 'The same petals at half the pace, larger and softer.', why: 'Calmer. Risk: at ×½ it reads as stuck.', last: { rate: 4 } },
-      '4B': { v: 2, name: 'Split petals', paint: P.split, prev: P.split41, kids: ['4B.2D'], changed: true, cap: 'Each petal splits in two as it lights; the halves part and close again.', why: 'A small surprise on every beat. Risk: the split is lost below 24 px.', hist: [['4B', 'Split petals'], ['4B.1', 'the halves part wider'], ['4B.2', 'the halves close in 0.35 s, not 0.6']] },
-      '4B.2D': { name: 'Twin split', paint: P.twin, fresh: true, star: 'it keeps the split you liked and adds depth, not speed.', cap: 'Two rings of split petals turning against each other, the inner one half a beat behind.', why: 'Depth from two layers. Risk: two motions can be too much in a small corner.' },
-      5: { name: 'Orbit', paint: P.orbit, cap: 'Two dots circle each other as they go round.', why: 'Playful. Risk: hard to tell which way it turns.' },
-      6: { name: 'Comet on an orbit', paint: P.cometOrbit, kids: ['6E'], from: '2.1 + 5 (your combine, round 2)', cap: '2.1\'s comet riding 5\'s path, an ellipse that slowly turns.', why: 'The comet\'s clarity with more life. Risk: the ellipse looks tilted, not round.' },
-      '6E': { name: 'Wide orbit', paint: P.cometWide, fresh: true, cap: 'The same comet on a wider, flatter ellipse, a third slower.', why: 'Calmer and more horizontal. Risk: it reads as a loading bar.' },
-      7: { name: 'Spiral', paint: P.spiral, fresh: true, cap: 'Mark: a sweep line turns from the centre. Track: the fading spiral it leaves.', why: 'The only one that grows from the middle out. Risk: the trail can look like radar.' },
+      1: { name: 'Ring of dots', paint: P.dots, cap: 'Eight dots in a ring. Mark: the light runs round them. Track: each dot fades after it.', why: 'Calm and readable even small.', risk: 'The most common spinner there is.' },
+      2: { v: 3, name: 'Comet', paint: P.comet, prev: P.comet22, changed: true, cap: 'Mark: one bright head runs the circle. Track: its tail, the light it leaves behind.', why: 'One clear moving point, so it reads at any size.', risk: 'At ×¼ the tail looks like a smear.', hist: [['2', 'Comet'], ['2.1', 'the tail fades sooner'], ['2.2', 'retried: one head, not two'], ['2.3', 'a smaller, sharper head']], last: { rate: 7, layers: { mark: { rate: 8 } } } },
+      3: { name: 'Pulse', paint: P.pulse, layers: [], cap: 'The ring breathes: it swells and brightens, then settles.', why: 'Quiet, good for long waits.', risk: 'It says "busy" less clearly than something that turns.' },
+      4: { name: 'Petals', paint: P.petals, kids: ['4A', '4B'], cap: 'Six petals light in turn round the centre.', why: 'More shape than a ring of dots.', risk: 'Busy next to small text.' },
+      '4A': { name: 'Petals, slow', paint: P.petalsSlow, cap: 'The same petals at half the pace, larger and softer.', why: 'Calmer.', risk: 'At ×½ it reads as stuck.', last: { rate: 4 } },
+      '4B': { v: 2, name: 'Split petals', paint: P.split, prev: P.split41, kids: ['4B.2D'], changed: true, cap: 'Each petal splits in two as it lights; the halves part and close again.', why: 'A small surprise on every beat.', risk: 'The split is lost below 24 px.', hist: [['4B', 'Split petals'], ['4B.1', 'the halves part wider'], ['4B.2', 'the halves close in 0.35 s, not 0.6']] },
+      '4B.2D': { name: 'Twin split', paint: P.twin, fresh: true, star: 'it keeps the split you liked and adds depth, not speed.', cap: 'Two rings of split petals turning against each other, the inner one half a beat behind.', why: 'Depth from two layers.', risk: 'Two motions can be too much in a small corner.' },
+      5: { name: 'Orbit', paint: P.orbit, cap: 'Two dots circle each other as they go round.', why: 'Playful.', risk: 'Hard to tell which way it turns.' },
+      6: { name: 'Comet on an orbit', paint: P.cometOrbit, kids: ['6E'], from: '2.1 + 5 (your combine, round 2)', cap: '2.1\'s comet riding 5\'s path, an ellipse that slowly turns.', why: 'The comet\'s clarity with more life.', risk: 'The ellipse looks tilted, not round.' },
+      '6E': { name: 'Wide orbit', paint: P.cometWide, fresh: true, cap: 'The same comet on a wider, flatter ellipse, a third slower.', why: 'Calmer and more horizontal.', risk: 'It reads as a loading bar.' },
+      7: { name: 'Spiral', paint: P.spiral, fresh: true, cap: 'Mark: a sweep line turns from the centre. Track: the fading spiral it leaves.', why: 'The only one that grows from the middle out.', risk: 'The trail can look like radar.' },
       8: { name: 'Burst', ghost: true, kids: ['8C'] },
-      '8C': { name: 'Soft burst', paint: P.softBurst, layers: [], cap: 'A ring of dots blooms out from the centre and fades, every 1.5 s.', why: 'Reads as "working" without turning. Risk: it can look like a hit flash.' },
+      '8C': { name: 'Soft burst', paint: P.softBurst, layers: [], cap: 'A ring of dots blooms out from the centre and fades, every 1.5 s.', why: 'Reads as "working" without turning.', risk: 'It can look like a hit flash.' },
     } },
     { id: 'timing', n: 2, name: 'Timing', in: 'Spinner', icon: 'mech', part: 'how it turns over time; the Tick follows it', hook: 'any number of picks', one: false, row: ['now', '1', '2', '3'], its: {
       now: { name: 'Steady', clock: 'steady', paint: timingCard('steady'), fig: turnsFig('steady'), cap: 'One turn a second, always.' },
-      1: { name: 'Ease each turn', clock: 'ease', paint: timingCard('ease'), fig: turnsFig('ease'), params: [{ k: 'turn', label: 'turn', min: .6, max: 2, step: .1, def: 1.2, unit: 's' }], cap: 'Each turn starts slowly, speeds up and settles at the top.', why: 'Feels alive. Risk: a long turn looks like a stall.' },
-      2: { name: 'Pause at the top', clock: 'pause', paint: timingCard('pause'), fig: turnsFig('pause'), star: 'it keeps Now\'s steady speed and adds one clear beat.', params: [{ k: 'pause', label: 'pause', min: 0, max: 600, step: 20, def: 200, unit: 'ms' }], cap: 'Steady turns with a short rest at the top of each.', why: 'A rhythm you can count. Risk: past 0.4 s it reads as frozen.' },
-      3: { name: 'Two speeds', clock: 'two', paint: timingCard('two', tt => Math.floor(Math.max(0, tt) / 2) % 2 ? 'busy' : 'idle'), fig: turnsFig('two'), fresh: true, params: [{ k: 'idle', label: 'idle', min: .3, max: 1, step: .05, def: .5, unit: 'turns/s' }, { k: 'busy', label: 'busy', min: 1, max: 3, step: .1, def: 1.6, unit: 'turns/s' }], cap: 'Slow while waiting, fast while working; here it swaps every 2 s.', why: 'Tells waiting from working. Risk: the game has to say which one it is.' },
+      1: { name: 'Ease each turn', clock: 'ease', paint: timingCard('ease'), fig: turnsFig('ease'), params: [{ k: 'turn', label: 'turn', min: .6, max: 2, step: .1, def: 1.2, unit: 's' }], cap: 'Each turn starts slowly, speeds up and settles at the top.', why: 'Feels alive.', risk: 'A long turn looks like a stall.' },
+      2: { name: 'Pause at the top', clock: 'pause', paint: timingCard('pause'), fig: turnsFig('pause'), star: 'it keeps Now\'s steady speed and adds one clear beat.', params: [{ k: 'pause', label: 'pause', min: 0, max: 600, step: 20, def: 200, unit: 'ms' }], cap: 'Steady turns with a short rest at the top of each.', why: 'A rhythm you can count.', risk: 'Past 0.4 s it reads as frozen.' },
+      3: { name: 'Two speeds', clock: 'two', paint: timingCard('two', tt => Math.floor(Math.max(0, tt) / 2) % 2 ? 'busy' : 'idle'), fig: turnsFig('two'), fresh: true, params: [{ k: 'idle', label: 'idle', min: .3, max: 1, step: .05, def: .5, unit: 'turns/s' }, { k: 'busy', label: 'busy', min: 1, max: 3, step: .1, def: 1.6, unit: 'turns/s' }], cap: 'Slow while waiting, fast while working; here it swaps every 2 s.', why: 'Tells waiting from working.', risk: 'The game has to say which one it is.' },
     } },
     { id: 'tick', n: 3, name: 'Tick', in: 'Spinner', base: 'timing', seek: true, part: 'the sound at the top of each turn, on the Timing’s clock', hook: 'one pick', row: ['1', '2', '3'], its: {
-      1: { name: 'Soft tick', audio: tickSound('soft'), cap: 'A short soft click at the top of every turn.', why: 'Barely there, fine for long waits. Risk: lost under the music.' },
-      2: { name: 'Rising blip', audio: tickSound('blip'), fresh: true, star: 'it lifts each turn without getting louder, and it stays clear of the music.', cap: 'A tiny blip that rises in pitch, once a turn.', why: 'Gives each turn a small lift. Risk: grating over a long load.' },
-      3: { name: 'Two-tone', audio: tickSound('two'), layers: [{ id: 'low', name: 'Low note' }, { id: 'high', name: 'High note' }], cap: 'Two notes, low then high, on every turn.', why: 'Counts the turns clearly. Risk: it sounds like a doorbell.' },
+      1: { name: 'Soft tick', audio: tickSound('soft'), cap: 'A short soft click at the top of every turn.', why: 'Barely there, fine for long waits.', risk: 'Lost under the music.' },
+      2: { name: 'Rising blip', audio: tickSound('blip'), fresh: true, star: 'it lifts each turn without getting louder, and it stays clear of the music.', cap: 'A tiny blip that rises in pitch, once a turn.', why: 'Gives each turn a small lift.', risk: 'Grating over a long load.' },
+      3: { name: 'Two-tone', audio: tickSound('two'), layers: [{ id: 'low', name: 'Low note' }, { id: 'high', name: 'High note' }], cap: 'Two notes, low then high, on every turn.', why: 'Counts the turns clearly.', risk: 'It sounds like a doorbell.' },
     } },
   ],
   // example marks, only for this example page (a real page starts with none)
@@ -1178,14 +1178,15 @@ function paintTo(cv, S, k, t, vals, w, h, thumb, painter, zoomed, dpr) {   // dp
   ctx.setTransform(D, 0, 0, D, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
   ground(ctx, w, h);
   if (it.ghost && !painter) { ctx.fillStyle = 'rgba(139,148,167,.8)'; ctx.font = `${thumb ? 11 : 13}px ${FONT}`; ctx.textAlign = 'center'; if (thumb) ctx.fillText('Dropped', w / 2, h / 2); else { ctx.fillText('Dropped in an earlier round,', w / 2, h / 2 - 9); ctx.fillText('kept as the stem of its branches.', w / 2, h / 2 + 11); } return; }
-  // a part of a complex with a scene is shown inside the whole complex: the scene draws every part at its take, this one at k
-  const C = !thumb && !painter ? complexOf(S) : null, scene = C && C.scene;
+  // a part of a complex with a scene is shown inside the whole complex: the scene draws every part at its take, this one at k. Without
+  // one the take's own painter reads V.parts (a model takes the palette picked in its tab), in the tree and in Before too
+  const C = complexOf(S), scene = C && !thumb && !painter && C.scene;
   const fn = scene ? (c, W2, H2, tt, pp, V) => scene(c, W2, H2, tt, V) : painter || it.paint || ((c, W2, H2, tt, pp, V) => soundCard(c, W2, H2, tt, pp, V, it));
   ctx.save();
   if (zoomed && zoom.z > 1) { ctx.translate(w / 2, h / 2); ctx.scale(zoom.z, zoom.z); ctx.translate(-w / 2 - zoom.x * w, -h / 2 - zoom.y * h); }
   let LW = w, LH = h;
   if (STUDY.logical) { LW = STUDY.logical.w; LH = STUDY.logical.h; const s = Math.min(w / LW, h / LH); ctx.transform(s, 0, 0, s, (w - LW * s) / 2, (h - LH * s) / 2); ctx.beginPath(); ctx.rect(0, 0, LW, LH); ctx.clip(); }
-  const V = { ctl: view.ctl, dpr: DPR, base: ctx.getTransform(), thumb: !!thumb, key: S.id + '/' + k, sec: S.id, take: k, solo: !!view.solo, parts: scene ? partsFor(C, S, k) : null };
+  const V = { ctl: view.ctl, dpr: DPR, base: ctx.getTransform(), thumb: !!thumb, key: S.id + '/' + k, sec: S.id, take: k, solo: !!view.solo, parts: C ? partsFor(C, S, k) : null };
   try { fn(ctx, LW, LH, t, vals, V); }
   catch (e) { if (strict) throw e; ctx.setTransform(D, 0, 0, D, 0, 0); ctx.fillStyle = '#f08f9d'; ctx.font = `12px ${FONT}`; ctx.textAlign = 'left'; ctx.fillText('This drawing failed: ' + e.message, 12, 22); if (!paintTo.err) { paintTo.err = 1; console.error(e); } }
   finally { ctx.restore(); }
@@ -1689,12 +1690,12 @@ function renderPanel() {
   $('ptext').innerHTML = parts.join('');
   renderBig();
 }
-// a take's `why` says its risk after «Risk:»; the page shows the two apart (a take may also give `risk` on its own)
+// a take gives its `risk` as a field of its own, in any language; a page from before that has it in `why` after «Risk:» or «Риск:»
 function splitWhy(why, risk) {
   const cap = s => s.replace(/^([a-zа-яё])/, c => c.toUpperCase());
   if (risk) return { why: why || '', risk: cap(String(risk)) };
   if (!why) return { why: '', risk: '' };
-  const m = String(why).match(/^([\s\S]*?)\s*(?:<b>)?\s*Risks?\s*(?:<\/b>)?\s*:\s*(?:<\/b>)?\s*([\s\S]+)$/);
+  const m = String(why).match(/^([\s\S]*?)\s*(?:<b>)?\s*(?:Risks?|Риски?)\s*(?:<\/b>)?\s*:\s*(?:<\/b>)?\s*([\s\S]+)$/);
   return m ? { why: m[1].trim(), risk: cap(m[2].trim()) } : { why, risk: '' };
 }
 const zoomHtml = () => `<span class="zoomg" data-tip="Zoom\nCtrl+wheel or pinch on the picture · drag to look around · double-click for 2.5× · + − keys · F big view"><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="reset" class="zl" aria-label="Back to 1×">${zoomLabel()}</button><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="big" aria-label="Big view">${SVG.big}</button></span>`;
@@ -2175,6 +2176,7 @@ function wordsCheck() {
     for (const k of S.keys) {
       const it = S.its[k], at = `${S.full} › ${S.ids[k]}`, wr = splitWhy(it.why, it.risk); if (it.ghost) continue;
       check(`${at} name`, 'name', it.name); check(`${at} caption`, 'cap', it.cap); check(`${at} Why`, 'why', wr.why); check(`${at} Risk`, 'risk', wr.risk); check(`${at} ★`, 'star', it.star);
+      if (wr.why && !wr.risk && k !== 'now') out.push(`${at} Why: the take has no Risk block; give it \`risk\`, a field of its own`);
       for (const [id, t] of it.hist || []) check(`${at} version ${id}`, 'version', t);
     }
   }

@@ -425,14 +425,15 @@ function paintTo(cv, S, k, t, vals, w, h, thumb, painter, zoomed, dpr) {   // dp
   ctx.setTransform(D, 0, 0, D, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
   ground(ctx, w, h);
   if (it.ghost && !painter) { ctx.fillStyle = 'rgba(139,148,167,.8)'; ctx.font = `${thumb ? 11 : 13}px ${FONT}`; ctx.textAlign = 'center'; if (thumb) ctx.fillText('Dropped', w / 2, h / 2); else { ctx.fillText('Dropped in an earlier round,', w / 2, h / 2 - 9); ctx.fillText('kept as the stem of its branches.', w / 2, h / 2 + 11); } return; }
-  // a part of a complex with a scene is shown inside the whole complex: the scene draws every part at its take, this one at k
-  const C = !thumb && !painter ? complexOf(S) : null, scene = C && C.scene;
+  // a part of a complex with a scene is shown inside the whole complex: the scene draws every part at its take, this one at k. Without
+  // one the take's own painter reads V.parts (a model takes the palette picked in its tab), in the tree and in Before too
+  const C = complexOf(S), scene = C && !thumb && !painter && C.scene;
   const fn = scene ? (c, W2, H2, tt, pp, V) => scene(c, W2, H2, tt, V) : painter || it.paint || ((c, W2, H2, tt, pp, V) => soundCard(c, W2, H2, tt, pp, V, it));
   ctx.save();
   if (zoomed && zoom.z > 1) { ctx.translate(w / 2, h / 2); ctx.scale(zoom.z, zoom.z); ctx.translate(-w / 2 - zoom.x * w, -h / 2 - zoom.y * h); }
   let LW = w, LH = h;
   if (STUDY.logical) { LW = STUDY.logical.w; LH = STUDY.logical.h; const s = Math.min(w / LW, h / LH); ctx.transform(s, 0, 0, s, (w - LW * s) / 2, (h - LH * s) / 2); ctx.beginPath(); ctx.rect(0, 0, LW, LH); ctx.clip(); }
-  const V = { ctl: view.ctl, dpr: DPR, base: ctx.getTransform(), thumb: !!thumb, key: S.id + '/' + k, sec: S.id, take: k, solo: !!view.solo, parts: scene ? partsFor(C, S, k) : null };
+  const V = { ctl: view.ctl, dpr: DPR, base: ctx.getTransform(), thumb: !!thumb, key: S.id + '/' + k, sec: S.id, take: k, solo: !!view.solo, parts: C ? partsFor(C, S, k) : null };
   try { fn(ctx, LW, LH, t, vals, V); }
   catch (e) { if (strict) throw e; ctx.setTransform(D, 0, 0, D, 0, 0); ctx.fillStyle = '#f08f9d'; ctx.font = `12px ${FONT}`; ctx.textAlign = 'left'; ctx.fillText('This drawing failed: ' + e.message, 12, 22); if (!paintTo.err) { paintTo.err = 1; console.error(e); } }
   finally { ctx.restore(); }
@@ -936,12 +937,12 @@ function renderPanel() {
   $('ptext').innerHTML = parts.join('');
   renderBig();
 }
-// a take's `why` says its risk after «Risk:»; the page shows the two apart (a take may also give `risk` on its own)
+// a take gives its `risk` as a field of its own, in any language; a page from before that has it in `why` after «Risk:» or «Риск:»
 function splitWhy(why, risk) {
   const cap = s => s.replace(/^([a-zа-яё])/, c => c.toUpperCase());
   if (risk) return { why: why || '', risk: cap(String(risk)) };
   if (!why) return { why: '', risk: '' };
-  const m = String(why).match(/^([\s\S]*?)\s*(?:<b>)?\s*Risks?\s*(?:<\/b>)?\s*:\s*(?:<\/b>)?\s*([\s\S]+)$/);
+  const m = String(why).match(/^([\s\S]*?)\s*(?:<b>)?\s*(?:Risks?|Риски?)\s*(?:<\/b>)?\s*:\s*(?:<\/b>)?\s*([\s\S]+)$/);
   return m ? { why: m[1].trim(), risk: cap(m[2].trim()) } : { why, risk: '' };
 }
 const zoomHtml = () => `<span class="zoomg" data-tip="Zoom\nCtrl+wheel or pinch on the picture · drag to look around · double-click for 2.5× · + − keys · F big view"><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="reset" class="zl" aria-label="Back to 1×">${zoomLabel()}</button><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="big" aria-label="Big view">${SVG.big}</button></span>`;
@@ -1422,6 +1423,7 @@ function wordsCheck() {
     for (const k of S.keys) {
       const it = S.its[k], at = `${S.full} › ${S.ids[k]}`, wr = splitWhy(it.why, it.risk); if (it.ghost) continue;
       check(`${at} name`, 'name', it.name); check(`${at} caption`, 'cap', it.cap); check(`${at} Why`, 'why', wr.why); check(`${at} Risk`, 'risk', wr.risk); check(`${at} ★`, 'star', it.star);
+      if (wr.why && !wr.risk && k !== 'now') out.push(`${at} Why: the take has no Risk block; give it \`risk\`, a field of its own`);
       for (const [id, t] of it.hist || []) check(`${at} version ${id}`, 'version', t);
     }
   }
